@@ -1,4 +1,6 @@
-# Nelson & Eileen Vibe Cafe
+# Nelson E Kopi Cafe
+
+Old Friend Gathering.
 
 One-page site for a neighbourhood cafe. Plain HTML and CSS with a small script for the editable menu. There is no build step.
 
