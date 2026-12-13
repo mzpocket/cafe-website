@@ -1,0 +1,9 @@
+{
+  "name": "cafe-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One-page site for Nelson & Eileen Vibe Cafe. Static HTML, no build step.",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

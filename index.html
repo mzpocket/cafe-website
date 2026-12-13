@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nelson and Eileen Vibe Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Plan: one calm column, wide margins, quiet cards. Single warm theme by choice. */
+:root{--bg:#eceee3;--card:#f6f6ee;--ink:#3a2f26;--soft:#6e6254;--moss:#5f6e45;--clay:#a8734f;--line:#d8dac9;
+--display:'Young Serif',Georgia,serif;--body:'Nunito Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.hero{padding:clamp(3.5rem,10vw,7rem) 0 clamp(3rem,8vw,5.5rem)}
+.hero .wrap{display:grid;gap:3rem}
+.kicker{color:var(--moss);font-weight:700;letter-spacing:.04em;margin:0 0 1rem}
+.hero h1{font-size:clamp(2.5rem,8vw,4.75rem);line-height:1.08}
+.lede{max-width:34rem;color:var(--soft);font-size:1.2rem;margin:1.5rem 0 0}
+.hours{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.75rem;max-width:26rem}
+.hours h2{font-size:1.35rem;margin-bottom:1rem}
+.hours dl{margin:0;display:grid;gap:.6rem}
+.hours .row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.6rem}
+.hours .row:last-child{border:0;padding:0}
+.hours dt{color:var(--soft)}
+.hours dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.hours .row.key dt{color:var(--moss);font-weight:700}
+@media (min-width:56rem){.hero .wrap{grid-template-columns:1.4fr 1fr;align-items:end}.hours{justify-self:end}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Neighbourhood cafe &middot; Open weekdays from 7</p>
+      <h1>Nelson &amp; Eileen Vibe Cafe</h1>
+      <p class="lede">A quiet corner for the first hour of your day. Good coffee, warm toast, and a table that is always free before nine.</p>
+    </div>
+    <aside class="hours" aria-labelledby="hours-title">
+      <h2 id="hours-title">Opening hours</h2>
+      <dl>
+        <div class="row key"><dt>Monday to Friday</dt><dd>7:00 am &ndash; 3:00 pm</dd></div>
+        <div class="row"><dt>Saturday</dt><dd>8:00 am &ndash; 4:00 pm</dd></div>
+        <div class="row"><dt>Sunday</dt><dd>8:00 am &ndash; 2:00 pm</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
+
+<style>
+.early{background:var(--moss);color:#f3f2e6;padding:1.5rem 0}
+.early p{margin:0;display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline}
+.early strong{font-family:var(--display);font-weight:400;font-size:1.3rem}
+.early a{color:#f3f2e6;font-weight:700}
+</style>
+<section class="early" aria-label="Weekday morning offer">
+  <div class="wrap">
+    <p><strong>Weekday early start, 7 to 9 am</strong><span>Any coffee with a slice of toast for $6.</span></p>
+  </div>
+</section>
+
+<style>
+.menu{padding:clamp(4rem,10vw,7rem) 0}
+.menu-head{max-width:36rem;margin-bottom:3rem}
+.menu-head h2{font-size:clamp(2rem,5vw,3rem)}
+.menu-head p{color:var(--soft);margin:1rem 0 0}
+.grid{margin:0;padding:0;display:grid;gap:1.75rem 1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));align-items:start}
+.col{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.col-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.5rem;border-bottom:2px solid var(--moss);padding-bottom:.5rem}
+.col-head h3{font-size:1.5rem;color:var(--moss)}
+.col-tools{display:none;gap:.4rem}
+.editing .col-tools{display:flex}
+.cards{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.25rem}
+.btn{font:700 .9rem var(--body);color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:999px;padding:.45rem .9rem;cursor:pointer;min-height:2.5rem}
+.btn:hover{background:var(--card)}
+.btn.danger{border-color:var(--clay);color:#7d4a2c}
+.btn.solid{background:var(--moss);border-color:var(--moss);color:#f3f2e6}
+.btn.solid:hover{background:#4f5c38}
+.menu-tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-bottom:2rem}
+.status{margin:0;color:var(--soft);font-size:.95rem}
+.empty{color:var(--soft);padding:1.5rem 0;grid-column:1/-1}
+.addcol{display:none;margin-top:3rem;background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.75rem;max-width:36rem}
+.editing .addcol{display:block}
+.addcol h3{font-size:1.4rem;margin-bottom:1rem}
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:1rem}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:.6rem;padding:.6rem .75rem;width:100%}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--clay);outline-offset:1px}
+.addcol .two{display:grid;gap:1rem;grid-template-columns:1fr 8rem}
+@media (max-width:30rem){.addcol .two{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;padding:1.75rem;display:flex;flex-direction:column;gap:.75rem}
+.tag{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--clay)}
+.card h3{font-size:1.4rem}
+.card p{margin:0;color:var(--soft);flex:1}
+.price{font-weight:700;font-variant-numeric:tabular-nums;margin-top:.25rem}
+.note{color:var(--soft);font-size:.9rem;margin-top:2rem}
+</style>
+<main>
+<section class="menu" id="menu" aria-labelledby="menu-title">
+  <div class="wrap">
+    <div class="menu-head">
+      <h2 id="menu-title">The morning menu</h2>
+      <p>Simple things made well, ready in minutes, so you can still make the 8:15.</p>
+    </div>
+    <div class="menu-tools">
+      <button class="btn" id="edit-toggle" type="button" aria-pressed="false">Edit menu</button>
+      <button class="btn" id="reset" type="button" hidden>Reset to sample menu</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <form class="addcol" id="addcol" aria-labelledby="addcol-title">
+      <h3 id="addcol-title">Add a column</h3>
+      <div class="field"><label for="col-name">Column name</label><input id="col-name" required maxlength="30" placeholder="For example, Lunch"></div>
+      <div class="two">
+        <div class="field"><label for="item-name">First item</label><input id="item-name" required maxlength="40" placeholder="For example, Mushroom toastie"></div>
+        <div class="field"><label for="item-price">Price</label><input id="item-price" required maxlength="10" placeholder="$8.50"></div>
+      </div>
+      <div class="field"><label for="item-desc">Short description</label><textarea id="item-desc" rows="2" maxlength="140"></textarea></div>
+      <button class="btn solid" type="submit">Add column</button>
+    </form>
+    <p class="note">Sample menu and prices. Replace with your own.</p>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:#3a2f26;color:#e9e6d6;padding:clamp(3rem,8vw,5rem) 0 2.5rem}
+.foot .wrap{display:grid;gap:2.5rem}
+.foot h2{font-size:1.6rem;color:#f3f2e6}
+.foot h3{font-family:var(--body);font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#c9b79a;margin-bottom:.6rem}
+.foot address{font-style:normal}
+.foot p{margin:0}
+.foot .small{grid-column:1/-1;font-size:.9rem;color:#b9b19d;border-top:1px solid #54483c;padding-top:1.5rem}
+@media (min-width:48rem){.foot .wrap{grid-template-columns:1.2fr 1fr 1fr}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <h2>Nelson &amp; Eileen Vibe Cafe</h2>
+      <p>Come early. We will save you a seat.</p>
+    </div>
+    <div>
+      <h3>Find us</h3>
+      <address>14 Marlow Lane<br>Beside the corner bakery<br>Singapore 000000</address>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <p>Mon&ndash;Fri 7:00 am&ndash;3:00 pm<br>Sat 8:00 am&ndash;4:00 pm<br>Sun 8:00 am&ndash;2:00 pm</p>
+    </div>
+    <p class="small">Sample name, address and hours. Replace with the real details.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var KEY="nev-cafe-menu";
+  var SAMPLE=[
+    {name:"Coffee and tea",items:[
+      {name:"Flat white",desc:"Double shot of our house roast with silky steamed milk. Oat milk at no extra charge.",price:"$4.80"},
+      {name:"Slow drip filter",desc:"A single-origin brew poured by hand. Bottomless refills until nine.",price:"$4.20"},
+      {name:"Pot of barley tea",desc:"Toasty, caffeine-free and gentle. Served with a small biscuit.",price:"$4.00"}]},
+    {name:"Toast and bowls",items:[
+      {name:"Butter and kaya toast",desc:"Thick sourdough, salted butter, house-made coconut jam, and a soft egg on the side.",price:"$6.50"},
+      {name:"Warm oat bowl",desc:"Slow-cooked oats with baked banana, toasted seeds, and a spoon of honey.",price:"$7.50"}]},
+    {name:"Bakes",items:[
+      {name:"Morning bun",desc:"Baked at six each day with orange zest and brown sugar. Gone by ten most days.",price:"$3.80"}]}
+  ];
+  var data=load(), pending=-1, editing=false;
+  var grid=document.getElementById("grid"), status=document.getElementById("status");
+  var toggle=document.getElementById("edit-toggle"), reset=document.getElementById("reset");
+  var form=document.getElementById("addcol");
+
+  function load(){
+    try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(Array.isArray(d))return d;}}catch(e){}
+    return JSON.parse(JSON.stringify(SAMPLE));
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+  function say(t){status.textContent=t;}
+
+  function render(){
+    grid.textContent="";
+    document.body.classList.toggle("editing",editing);
+    if(!data.length){grid.appendChild(el("p","empty","The menu has no columns yet. Choose Edit menu to add one."));return;}
+    data.forEach(function(col,i){
+      var c=el("section","col"); c.setAttribute("aria-label",col.name);
+      var head=el("div","col-head"); head.appendChild(el("h3",null,col.name));
+      var tools=el("div","col-tools");
+      if(pending===i){
+        var yes=el("button","btn danger","Confirm delete"); yes.type="button";
+        yes.onclick=function(){var n=data[i].name;data.splice(i,1);pending=-1;save();render();say("Deleted the "+n+" column.");};
+        var no=el("button","btn","Cancel"); no.type="button";
+        no.onclick=function(){pending=-1;render();say("");};
+        tools.append(yes,no);
+      }else{
+        var del=el("button","btn danger","Delete"); del.type="button";
+        del.setAttribute("aria-label","Delete the "+col.name+" column");
+        del.onclick=function(){pending=i;render();say("Delete the "+col.name+" column and its "+col.items.length+" item(s)?");};
+        tools.appendChild(del);
+      }
+      head.appendChild(tools); c.appendChild(head);
+      var ul=el("ul","cards");
+      col.items.forEach(function(it){
+        var li=el("li","card");
+        li.append(el("h3",null,it.name),el("p",null,it.desc),el("span","price",it.price));
+        ul.appendChild(li);
+      });
+      c.appendChild(ul); grid.appendChild(c);
+    });
+  }
+
+  toggle.onclick=function(){
+    editing=!editing; pending=-1;
+    toggle.setAttribute("aria-pressed",editing); toggle.textContent=editing?"Done editing":"Edit menu";
+    reset.hidden=!editing; render(); say(editing?"Changes save in this browser only.":"");
+  };
+  reset.onclick=function(){data=JSON.parse(JSON.stringify(SAMPLE));pending=-1;save();render();say("Sample menu restored.");};
+  form.onsubmit=function(e){
+    e.preventDefault();
+    var name=document.getElementById("col-name").value.trim();
+    var item=document.getElementById("item-name").value.trim();
+    var price=document.getElementById("item-price").value.trim();
+    var desc=document.getElementById("item-desc").value.trim();
+    if(!name||!item||!price)return;
+    data.push({name:name,items:[{name:item,desc:desc,price:price}]});
+    save(); form.reset(); render(); say("Added the "+name+" column.");
+  };
+  render();
+})();
+</script>
+</body>
+</html>
